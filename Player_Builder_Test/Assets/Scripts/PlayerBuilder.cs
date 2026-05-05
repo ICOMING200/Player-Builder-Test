@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 [System.Serializable]
 public class HatSet
@@ -11,6 +12,7 @@ public class PlayerBuilder : MonoBehaviour
 {
     //³adny nag³ówek!
     [Header("Renderery")]
+    public TextMeshProUGUI tekst;
     public SpriteRenderer hatRenderer;
     public SpriteRenderer bodyRenderer;
 
@@ -24,7 +26,10 @@ public class PlayerBuilder : MonoBehaviour
     public int currentHatIndex = 0;
 
 
-
+    private void Start()
+    {
+        tekst.text = "Aktualna czapka: Brak";
+    }
 
 
     public void ZmienHat()
@@ -35,6 +40,15 @@ public class PlayerBuilder : MonoBehaviour
         {
             currentHatIndex = 0;
         }
+        if (currentHatIndex+1 != 1)
+        {
+            tekst.text = "Aktualna czapka:" + currentHatIndex;
+        }
+        else
+        {
+            tekst.text = "Aktualna czapka: Brak";
+        }
+        
     }
 
     private void LateUpdate()
@@ -51,5 +65,6 @@ public class PlayerBuilder : MonoBehaviour
         {
             hatRenderer.sprite = allHats[currentHatIndex].klatkiCzapki[animationFrame];
         }
+
     }
 }
