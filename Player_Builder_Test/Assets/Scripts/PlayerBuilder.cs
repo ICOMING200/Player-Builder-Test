@@ -32,7 +32,7 @@ public class PlayerBuilder : MonoBehaviour
     }
 
 
-    public void ZmienHat()
+    public void NextHat()
     {
         //zmiana indexu zeby nie wychodzil poza liste
         currentHatIndex++;
@@ -49,6 +49,25 @@ public class PlayerBuilder : MonoBehaviour
             tekst.text = "Aktualna czapka: Brak";
         }
         
+    }
+
+    public void PreviousHat()
+    {
+        //zmiana indexu zeby nie wychodzil poza liste
+        currentHatIndex--;
+        if (currentHatIndex < 0)
+        {
+            currentHatIndex = 3;
+        }
+        if (currentHatIndex + 1 != 1)
+        {
+            tekst.text = "Aktualna czapka:" + currentHatIndex;
+        }
+        else
+        {
+            tekst.text = "Aktualna czapka: Brak";
+        }
+
     }
 
     private void LateUpdate()
